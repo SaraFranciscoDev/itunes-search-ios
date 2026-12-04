@@ -1,8 +1,6 @@
 # iTunes Search
 
-App iOS en SwiftUI que busca canciones en la iTunes Search API, con caché en memoria por búsqueda y cancelación de las peticiones anteriores.
-
-> En desarrollo.
+App iOS en desarrollo para buscar canciones con la iTunes Search API, con caché en memoria por búsqueda y cancelación de las peticiones anteriores.
 
 ## Requisitos
 
