@@ -1,0 +1,32 @@
+excluded:
+  - .build
+  - build
+  - DerivedData
+
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - first_where
+  - closure_spacing
+  - vertical_whitespace_opening_braces
+  - vertical_whitespace_closing_braces
+  - private_over_fileprivate
+  - redundant_nil_coalescing
+  - unneeded_parentheses_in_closure_argument
+
+line_length:
+  warning: 120
+  error: 120
+  ignores_comments: true
+
+file_length:
+  warning: 400
+  error: 400
+
+vertical_whitespace:
+  max_empty_lines: 2
+
+identifier_name:
+  excluded:
+    - id
+    - url
