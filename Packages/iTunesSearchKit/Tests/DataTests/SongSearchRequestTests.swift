@@ -16,6 +16,13 @@ struct SongSearchRequestTests {
         #expect(items == ["term": "radiohead", "entity": "song", "limit": "25"])
     }
 
+    @Test("ignores the URLSession cache so an expired search always reaches the network")
+    func ignoresLocalHTTPCache() {
+        let request = SongSearchRequest.make(term: "radiohead")
+
+        #expect(request.cachePolicy == .reloadIgnoringLocalCacheData)
+    }
+
     @Test("percent-encodes + and & in the term so the API reads them literally")
     func encodesReservedCharacters() throws {
         let request = SongSearchRequest.make(term: "C++ & co")

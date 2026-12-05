@@ -51,9 +51,11 @@ Como el ViewModel controla la tarea de búsqueda, puedo probar que, al cambiar l
 
 El reloj se inyecta (`now: @Sendable () -> Date`), así que los tests de caducidad avanzan el tiempo a mano, sin esperas. Solo la app pasa `Date.init`.
 
+La petición de búsqueda ignora la caché HTTP de `URLSession` (`.reloadIgnoringLocalCacheData`). iTunes responde con `Cache-Control: max-age` de un día, y sin esto, al caducar mi caché, `URLSession` podría devolver la respuesta guardada sin salir a red.
+
 ## Tests
 
-Hay 53 tests con Swift Testing, todos sin red: la API se sustituye por mocks y la respuesta real está guardada como fixture.
+Hay 54 tests con Swift Testing, todos sin red: la API se sustituye por mocks y la respuesta real está guardada como fixture.
 
 - **Domain**: el caso de uso con un repositorio mock (recorta el texto, no busca con una query vacía y propaga los errores y la cancelación).
 - **Data**: la caché (acierto, caducidad, el límite exacto de los 3 minutos y la clave), el repositorio con caché, la traducción de errores, la petición y el mapper.
