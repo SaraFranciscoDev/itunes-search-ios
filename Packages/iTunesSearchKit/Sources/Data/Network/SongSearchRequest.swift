@@ -23,6 +23,9 @@ enum SongSearchRequest {
 
         // Fixed scheme, host and absolute path: URLComponents always builds a URL from them.
         // swiftlint:disable:next force_unwrapping
-        return URLRequest(url: components.url!)
+        var request = URLRequest(url: components.url!)
+        // iTunes sends max-age of a day: without this, URLSession could answer an expired search from its own cache.
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        return request
     }
 }
