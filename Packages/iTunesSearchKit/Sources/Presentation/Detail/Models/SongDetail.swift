@@ -40,10 +40,18 @@ struct SongDetail: Equatable {
         artist = song.artist
         artworkURL = song.artworkURL
         fields = [
-            song.album.map { Field(label: "Álbum", value: $0) },
-            song.genre.map { Field(label: "Género", value: $0) },
-            song.releaseDate.map { Field(label: "Fecha de salida", value: $0.formatted(Self.releaseDateStyle)) },
-            song.duration.map { Field(label: "Duración", value: $0.formatted(Self.durationStyle)) }
-        ].compactMap { $0 }
+            Self.field("Álbum", song.album),
+            Self.field("Género", song.genre),
+            Self.field("Fecha de salida", song.releaseDate?.formatted(Self.releaseDateStyle)),
+            Self.field("Duración", song.duration?.formatted(Self.durationStyle))
+        ]
+    }
+
+
+    // MARK: - Private Methods
+
+    // Every row is always shown, so a song with missing data never drops to just its title and artist.
+    private static func field(_ label: String, _ value: String?) -> Field {
+        Field(label: label, value: value ?? "No disponible")
     }
 }

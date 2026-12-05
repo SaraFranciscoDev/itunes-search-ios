@@ -32,11 +32,20 @@ struct SongDetailTests {
     func formatsReleaseDayInUTC(releaseDate: String) throws {
         let song = Song.fixture(releaseDate: try Date(releaseDate, strategy: .iso8601))
 
-        #expect(SongDetail(song: song).fields == [.init(label: "Fecha de salida", value: "2 de noviembre de 2018")])
+        let releaseDateField = SongDetail(song: song).fields.first { $0.label == "Fecha de salida" }
+
+        #expect(releaseDateField?.value == "2 de noviembre de 2018")
     }
 
-    @Test("leaves out the fields the song does not have")
-    func leavesOutMissingFields() {
-        #expect(SongDetail(song: .fixture()).fields.isEmpty)
+    @Test("shows every field as not available when the song does not have it")
+    func showsMissingFieldsAsNotAvailable() {
+        let detail = SongDetail(song: .fixture())
+
+        #expect(detail.fields == [
+            .init(label: "Álbum", value: "No disponible"),
+            .init(label: "Género", value: "No disponible"),
+            .init(label: "Fecha de salida", value: "No disponible"),
+            .init(label: "Duración", value: "No disponible")
+        ])
     }
 }
