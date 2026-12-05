@@ -25,6 +25,8 @@ public struct DefaultSongRepository: SongRepository {
 
     public func searchSongs(matching query: String) async throws -> [Song] {
         if let cachedSongs = await cache.songs(for: query) {
+            // A cancelled search ends with CancellationError, even when the answer is already cached.
+            try Task.checkCancellation()
             return cachedSongs
         }
 
