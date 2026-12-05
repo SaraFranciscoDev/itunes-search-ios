@@ -28,13 +28,6 @@ struct SongRow: View {
     // MARK: - View Helpers (SwiftUI)
 
     private var artwork: some View {
-        AsyncImage(url: song.artworkURL) { image in
-            image.resizable().scaledToFill()
-        } placeholder: {
-            Color.secondary.opacity(0.2)
-        }
-        .frame(width: 48, height: 48)
-        .clipShape(RoundedRectangle(cornerRadius: 6))
-        .accessibilityHidden(true)
+        ArtworkImage(url: song.artworkURL, size: 48, cornerRadius: 6)
     }
 }
