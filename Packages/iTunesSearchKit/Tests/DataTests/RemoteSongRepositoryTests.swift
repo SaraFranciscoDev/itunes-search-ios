@@ -114,8 +114,8 @@ struct RemoteSongRepositoryTests {
         }
     }
 
-    @Test("throws CancellationError when the response arrives after the calling task was cancelled")
-    func lateResponseAfterCancellationThrowsCancellationError() async throws {
+    @Test("discards the response and throws CancellationError when the calling task is cancelled")
+    func cancelledTaskDiscardsResponse() async throws {
         let client = HTTPClientMock(
             result: .success((try SearchSongsFixture.data(), HTTPURLResponse.make(statusCode: 200)))
         )
