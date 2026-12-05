@@ -29,6 +29,9 @@ public struct SearchView: View {
                 .onChange(of: query) { _, newQuery in
                     viewModel.queryChanged(to: newQuery)
                 }
+                .navigationDestination(for: Song.self) { song in
+                    SongDetailView(song: song)
+                }
         }
     }
 
@@ -65,7 +68,9 @@ public struct SearchView: View {
 
     private func songList(_ songs: [Song]) -> some View {
         List(songs) { song in
-            SongRow(song: song)
+            NavigationLink(value: song) {
+                SongRow(song: song)
+            }
         }
         .listStyle(.plain)
     }
