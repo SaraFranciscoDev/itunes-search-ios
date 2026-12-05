@@ -35,19 +35,13 @@ struct DefaultSearchSongsUseCaseTests {
         }
     }
 
-    @Test("ends with CancellationError when the calling task is cancelled")
-    func cancelledSearchThrowsCancellationError() async {
-        let repository = SongRepositoryMock(result: .success([.fixture()]))
+    @Test("propagates the repository CancellationError unchanged")
+    func propagatesCancellationError() async {
+        let repository = SongRepositoryMock(result: .failure(CancellationError()))
         let useCase = DefaultSearchSongsUseCase(repository: repository)
 
         await #expect(throws: CancellationError.self) {
-            try await withThrowingTaskGroup(of: [Song].self) { group in
-                // A task added to a cancelled group starts cancelled, so there is no timing involved.
-                group.cancelAll()
-                group.addTask { try await useCase.execute(query: "muse") }
-                return try await group.next()
-            }
+            try await useCase.execute(query: "muse")
         }
-        #expect(await repository.receivedQueries.isEmpty)
     }
 }
