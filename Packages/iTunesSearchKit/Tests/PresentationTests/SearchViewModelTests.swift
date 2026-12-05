@@ -53,6 +53,17 @@ struct SearchViewModelTests {
         #expect(viewModel.state == .failed(.serviceUnavailable))
     }
 
+    @Test("shows service unavailable when the request is cancelled but the search is still the current one")
+    func showsServiceUnavailableForCancellationOfCurrentSearch() async {
+        let viewModel = makeViewModel(SearchSongsUseCaseMock(result: .failure(CancellationError())))
+
+        viewModel.queryChanged(to: "radiohead")
+        await viewModel.searchTask?.value
+
+        #expect(viewModel.searchTask?.isCancelled == false)
+        #expect(viewModel.state == .failed(.serviceUnavailable))
+    }
+
     @Test("goes back to idle without searching for a blank query", arguments: ["", "   ", "\n", " \n\t "])
     func blankQueryStaysIdleWithoutSearching(query: String) async {
         let useCase = SearchSongsUseCaseMock(result: .success([.fixture()]))

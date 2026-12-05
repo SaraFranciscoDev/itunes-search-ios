@@ -37,10 +37,10 @@ public final class SearchViewModel {
             // A newer search may have started while this one was waiting: its results must not be shown.
             try Task.checkCancellation()
             state = songs.isEmpty ? .noResults : .loaded(songs)
-        } catch is CancellationError {
-            // Cancelled by a newer query or by clearing it, which owns the state now.
         } catch {
+            // Cancelled by a newer query or by clearing it, which owns the state now.
             guard !Task.isCancelled else { return }
+            // Still the current search: even a CancellationError means the request failed, so the spinner must go.
             state = .failed(error as? SearchError ?? .serviceUnavailable)
         }
     }
