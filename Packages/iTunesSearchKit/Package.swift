@@ -14,7 +14,7 @@ let package = Package(
         .target(name: "Data", dependencies: ["Domain"]),
         .target(name: "Presentation", dependencies: ["Domain"]),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
-        .testTarget(name: "DataTests", dependencies: ["Data", "Domain"]),
+        .testTarget(name: "DataTests", dependencies: ["Data", "Domain"], resources: [.copy("Fixtures")]),
         .testTarget(name: "PresentationTests", dependencies: ["Presentation", "Domain"])
     ]
 )
