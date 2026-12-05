@@ -9,7 +9,6 @@ actor SongRepositoryMock: SongRepository {
     }
 
     func searchSongs(matching query: String) async throws -> [Song] {
-        try Task.checkCancellation()
         receivedQueries.append(query)
         return try result.get()
     }
