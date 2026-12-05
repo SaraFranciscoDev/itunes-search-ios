@@ -122,12 +122,7 @@ struct RemoteSongRepositoryTests {
         let repository = RemoteSongRepository(client: client)
 
         await #expect(throws: CancellationError.self) {
-            try await withThrowingTaskGroup(of: [Song].self) { group in
-                // A task added to a cancelled group starts cancelled, so there is no timing involved.
-                group.cancelAll()
-                group.addTask { try await repository.searchSongs(matching: "radiohead") }
-                return try await group.next()
-            }
+            try await runInCancelledTask { try await repository.searchSongs(matching: "radiohead") }
         }
     }
 }

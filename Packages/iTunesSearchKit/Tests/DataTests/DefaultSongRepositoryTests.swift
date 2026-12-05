@@ -68,6 +68,19 @@ struct DefaultSongRepositoryTests {
         #expect(await remote.receivedQueries == ["radiohead", "muse"])
     }
 
+    @Test("caches an empty result like any other answer")
+    func emptyResultIsCached() async throws {
+        await remote.setResult(.success([]))
+        let repository = makeRepository()
+        _ = try await repository.searchSongs(matching: "zqxj")
+        await remote.setResult(.success(freshSongs))
+
+        let songs = try await repository.searchSongs(matching: "zqxj")
+
+        #expect(songs.isEmpty)
+        #expect(await remote.receivedQueries.count == 1)
+    }
+
     @Test("throws a network error without caching it, so the next search calls the network again")
     func networkErrorIsNotCached() async throws {
         await remote.setResult(.failure(NetworkFailure()))
@@ -90,12 +103,7 @@ struct DefaultSongRepositoryTests {
         _ = try await repository.searchSongs(matching: "radiohead")
 
         await #expect(throws: CancellationError.self) {
-            try await withThrowingTaskGroup(of: [Song].self) { group in
-                // A task added to a cancelled group starts cancelled, so there is no timing involved.
-                group.cancelAll()
-                group.addTask { try await repository.searchSongs(matching: "radiohead") }
-                return try await group.next()
-            }
+            try await runInCancelledTask { try await repository.searchSongs(matching: "radiohead") }
         }
         #expect(await remote.receivedQueries.count == 1)
     }
@@ -106,12 +114,7 @@ struct DefaultSongRepositoryTests {
         let repository = makeRepository()
 
         await #expect(throws: CancellationError.self) {
-            try await withThrowingTaskGroup(of: [Song].self) { group in
-                // A task added to a cancelled group starts cancelled, so there is no timing involved.
-                group.cancelAll()
-                group.addTask { try await repository.searchSongs(matching: "radiohead") }
-                return try await group.next()
-            }
+            try await runInCancelledTask { try await repository.searchSongs(matching: "radiohead") }
         }
         let songs = try await repository.searchSongs(matching: "radiohead")
 
