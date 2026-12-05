@@ -106,11 +106,11 @@
 			};
 			buildConfigurationList = C895E9BA5ADC2887142C35C3 /* Build configuration list for PBXProject "iTunesSearch" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
+			developmentRegion = es;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				en,
+				es,
 			);
 			mainGroup = 3DD12B81193C0C3FE5DDBA36;
 			minimizedProjectReferenceProxies = 1;
